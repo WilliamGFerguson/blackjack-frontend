@@ -1,0 +1,1 @@
+export type GamePhase = "bets" | "player" | "dealer" | "end"
