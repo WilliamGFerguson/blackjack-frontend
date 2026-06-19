@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useGameStore } from '../stores/gameStore';
-import Card from '../components/ui/Card.vue';
-import Deck from '../components/ui/Deck.vue';
-import Score from '../components/ui/Score.vue';
-import EmptyCards from '../components/ui/EmptyCards.vue';
+import Card from '../components/Card.vue';
+import Deck from '../components/Deck.vue';
+import Score from '../components/Score.vue';
+import EmptyCards from '../components/EmptyCards.vue';
 
 const gameStore = useGameStore()
 

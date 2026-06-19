@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import GameButton from '../inputs/GameButton.vue';
-import PlusIcon from '../icons/PlusIcon.vue';
-import StandIcon from '../icons/StandIcon.vue';
-import DoubleIcon from '../icons/DoubleIcon.vue';
-import { useGameStore } from '../../stores/gameStore';
-import { usePlayerStore } from '../../stores/playerStore';
+import GameButton from './inputs/GameButton.vue';
+import PlusIcon from './icons/PlusIcon.vue';
+import StandIcon from './icons/StandIcon.vue';
+import DoubleIcon from './icons/DoubleIcon.vue';
+import { useGameStore } from '../stores/gameStore.ts';
+import { usePlayerStore } from '../stores/playerStore.ts';
 import { toast } from 'vue3-toastify';
 import 'vue3-toastify/dist/index.css';
 

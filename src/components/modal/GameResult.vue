@@ -6,8 +6,8 @@ const gameStore = useGameStore()
 </script>
 
 <template>
-  <div class="fixed z-50 top-0 left-0 h-full w-full bg-neutral-900/50">
-    <p>RESULT</p>
+  <div class="absolute bg-neutral-900 p-3 flex flex-col gap-3 items-center rounded-xl">
+    <p>RESULT (todo)</p>
     <p>{{ gameStore.gameResult }}</p>
     <Button text="Continue" @click="gameStore.resetGame" />
   </div>

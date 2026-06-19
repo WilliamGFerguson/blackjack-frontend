@@ -1,8 +1,8 @@
 export type GameResultObj = {
   winner: GameWinner
-  reason: WinReason
+  result: ResultType
 }
 
 export type GameWinner = "player" | "dealer" | "none"
 
-export type WinReason = "blackjack" | "playerBusted" | "dealerBusted" | "highScore" | "draw" | "inProgress"
+export type ResultType = "blackjack" | "playerBusted" | "dealerBusted" | "highScore" | "draw" | "inProgress"

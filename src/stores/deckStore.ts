@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { CardType } from "../types/CardType";
+import utils from "../utils/utils";
 
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']
 const suits = ['♥', '♦', '♣', '♠']
@@ -20,7 +21,7 @@ export const useDeckStore = defineStore('deck', () => {
       await resetDeck()
     }
     for (let i = 0; i < deck.value.length; i++) {
-      const j = getRandom(0, i)
+      const j = utils.getRandomNumber(0, i)
       const temp = deck.value[i]
       deck.value[i] = deck.value[j]
       deck.value[j] = temp
@@ -62,8 +63,4 @@ const create = () => {
     }
   })
   return newDeck
-}
-
-const getRandom = (min: number, max: number) => {
-  return Math.floor(Math.random() * (max - min + 1) + min);
 }

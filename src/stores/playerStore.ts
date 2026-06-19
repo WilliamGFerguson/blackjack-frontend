@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { Player } from "../models/Player";
-import { chipsData } from "../utils/chipsData";
+import { chipsData } from "../data/chipsData";
 import { useAppStore } from "./appStore";
 import { toast } from 'vue3-toastify';
 import 'vue3-toastify/dist/index.css';

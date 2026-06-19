@@ -3,6 +3,7 @@ import Button from '../inputs/Button.vue';
 import NumberInput from '../inputs/NumberInput.vue';
 import { useAppStore } from '../../stores/appStore';
 import { usePlayerStore } from '../../stores/playerStore';
+import Modal from './Modal.vue';
 
 const appStore = useAppStore()
 const playerStore = usePlayerStore()
@@ -10,7 +11,7 @@ const playerStore = usePlayerStore()
 </script>
 
 <template>
-   <div class="modal-container fixed inset-0 z-50 flex items-center justify-center">
+   <Modal>
       <div class="flex flex-col gap-4 p-5 rounded-lg bg-neutral-800 border-2 border-amber-500">
          <b class="text-xl capitalize">{{ appStore.modalAction }}</b>
          <p>Select the amount to {{ appStore.modalAction }}</p>
@@ -23,11 +24,5 @@ const playerStore = usePlayerStore()
             <Button text="Cancel" @click="appStore.toggleBankModal" />
          </div>
       </div>
-   </div>
+   </Modal>
 </template>
-
-<style scoped>
-.modal-container {
-   background: rgb(17, 19, 19, 0.7);
-}
-</style>

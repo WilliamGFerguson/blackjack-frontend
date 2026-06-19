@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { usePlayerStore } from '../../stores/playerStore';
-import { useGameStore } from '../../stores/gameStore';
-import Chip from '../inputs/Chip.vue';
+import { usePlayerStore } from '../stores/playerStore.ts';
+import { useGameStore } from '../stores/gameStore.ts';
+import Chip from './inputs/Chip.vue';
 
 const playerStore = usePlayerStore()
 const gameStore = useGameStore()

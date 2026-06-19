@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import ChipContainer from './ChipContainer.vue';
 import SideContainer from './SideContainer.vue';
-import Button from '../inputs/Button.vue';
-import { useAppStore } from '../../stores/appStore';
-import { usePlayerStore } from '../../stores/playerStore';
+import Button from './inputs/Button.vue';
+import { useAppStore } from '../stores/appStore.ts';
+import { usePlayerStore } from '../stores/playerStore.ts';
 
 const appStore = useAppStore()
 const playerStore = usePlayerStore()
@@ -14,11 +14,11 @@ const playerStore = usePlayerStore()
       <SideContainer side="left">
          <div class="flex flex-col gap-1">
             <b>Total Win</b>
-            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.totalWin }}</p>
+            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.totalWin }} $</p>
          </div>
          <div class="flex flex-col gap-1">
             <b>Total Bet</b>
-            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.totalBet }}</p>
+            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.totalBet }} $</p>
          </div>
       </SideContainer>
 
@@ -27,7 +27,7 @@ const playerStore = usePlayerStore()
       <SideContainer side="right">
          <div class="flex flex-col gap-1">
             <b>Balance</b>
-            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.player.balance }}</p>
+            <p class="bg-neutral-500/30 rounded-2xl py-1 w-35 self-center justify-self-center">{{ playerStore.player.balance }} $</p>
          </div>
          <div class="flex flex-col gap-2">
             <b>Bank</b>
@@ -39,6 +39,3 @@ const playerStore = usePlayerStore()
       </SideContainer>
     </div>
 </template>
-
-<style scoped>
-</style>

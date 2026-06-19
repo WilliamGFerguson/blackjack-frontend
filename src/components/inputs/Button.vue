@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { themesData } from '../../utils/themesData';
+import { themesData } from '../../data/themesData';
 import { useAppStore } from '../../stores/appStore';
 
 const appStore = useAppStore()

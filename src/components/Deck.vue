@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from './Card.vue';
-import { useDeckStore } from '../../stores/deckStore';
+import { useDeckStore } from '../stores/deckStore.ts';
 import { computed } from 'vue';
 
 const deckStore = useDeckStore()

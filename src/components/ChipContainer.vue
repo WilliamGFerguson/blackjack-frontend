@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Chip from '../inputs/Chip.vue';
-import { chipsData } from '../../utils/chipsData';
+import Chip from './inputs/Chip.vue';
+import { chipsData } from '../data/chipsData.ts';
 </script>
 
 <template>

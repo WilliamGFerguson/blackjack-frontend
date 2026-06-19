@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { usePlayerStore } from '../stores/playerStore';
-import Card from '../components/ui/Card.vue';
-import Score from '../components/ui/Score.vue';
-import BetContainer from '../components/ui/BetContainer.vue';
-import UIFooter from '../components/ui/UIFooter.vue';
-import GameBtnContainer from '../components/ui/GameBtnContainer.vue';
-import EmptyCards from '../components/ui/EmptyCards.vue';
+import Card from '../components/Card.vue';
+import Score from '../components/Score.vue';
+import BetContainer from '../components/BetContainer.vue';
+import UIFooter from '../components/UIFooter.vue';
+import GameBtnContainer from '../components/GameBtnContainer.vue';
+import EmptyCards from '../components/EmptyCards.vue';
 
-const playerStore = usePlayerStore()
+const playerStore = usePlayerStore();
 </script>
 
 <template>
@@ -24,7 +24,3 @@ const playerStore = usePlayerStore()
     <UIFooter />
   </div>
 </template>
-
-<style scoped>
-
-</style>

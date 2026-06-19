@@ -1,18 +1,19 @@
 import { defineStore } from "pinia";
-import { computed, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { usePlayerStore } from "./playerStore";
 import { Player } from "../models/Player";
 import type { GamePhase } from "../types/GamePhase";
 import type { GameResultObj } from "../types/GameResult";
-import type { GameWinner, WinReason } from "../types/GameResult";
+import type { GameWinner, ResultType } from "../types/GameResult";
 import { toast } from 'vue3-toastify';
 import 'vue3-toastify/dist/index.css';
+import utils from "../utils/utils";
 
 export const useGameStore = defineStore('game', () => {
    const dealer = ref<Player>(new Player({name: "dealer"}))
    const gamePhase = ref<GamePhase>("bets")
    const gameEnded = computed(() => gamePhase.value === "end")
-   const gameResult = ref<GameResultObj>({ winner: "none", reason: "inProgress" })
+   const gameResult = ref<GameResultObj>({ winner: "none", result: "inProgress" })
 
    const playerBusted = computed(() => {
       const playerStore = usePlayerStore()
@@ -97,17 +98,24 @@ export const useGameStore = defineStore('game', () => {
       }
    }
 
-   const handleDealerTurn = () => {
+   const handleDealerTurn = async () => {
       dealer.value.calculateScore()
       dealer.value.hand[1].display = true
 
-      while (dealer.value.score < 21) {
+      await nextTick()
+      await utils.wait(150)
+
+      while (dealer.value.score < 17) {
          if (dealer.value.score >= 17) {
             changeGamePhaseTo("end")
             return
          }
+         
          dealer.value.hitCard()
          dealer.value.calculateScore()
+
+         await nextTick()
+         await utils.wait(500)
       }
       changeGamePhaseTo("end")
    }
@@ -142,9 +150,9 @@ export const useGameStore = defineStore('game', () => {
       }
    }
 
-   const setGameResult = (winner: GameWinner, reason: WinReason) => {
+   const setGameResult = (winner: GameWinner, reason: ResultType) => {
       gameResult.value.winner = winner
-      gameResult.value.reason = reason
+      gameResult.value.result = reason
    }
 
    const resetGame = () => {

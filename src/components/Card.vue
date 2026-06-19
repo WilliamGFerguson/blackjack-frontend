@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 const props = defineProps<{
   rank?: string,
   suit?: string,
@@ -20,7 +19,7 @@ const props = defineProps<{
 
 <style scoped>
 .card-back {
-  background-image: url(../../assets/card_red.png);
+  background-image: url(../assets/card_red.png);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
